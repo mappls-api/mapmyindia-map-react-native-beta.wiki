@@ -1,16 +1,17 @@
-* [Installation Guides]()
+* Installation Guides
 	* [iOS Installation]()
 	* [Android Installation]()
-* [Components]()
+* Components
 	* [MapView]()
 	* [Light]()
 	* [PointAnnotation]()
 	* [Callout]()
-* [Sources]()
+* Sources
 	* [ShapeSource]()
-* [BackgroundLayer]()
-* [CircleLayer]()
-* [FillExtrusionLayer]()
-* [FillLayer]()
-* [LineLayer]()
-* [SymbolLayer]()
+* Layers
+	* [BackgroundLayer]()
+	* [CircleLayer]()
+	* [FillExtrusionLayer]()
+	* [FillLayer]()
+	* [LineLayer]()
+	* [SymbolLayer]()
