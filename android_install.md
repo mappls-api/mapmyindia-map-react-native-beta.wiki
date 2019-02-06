@@ -11,7 +11,7 @@
 ### project:android
 
 - We need to add some files into `project:android` folder
-- Cut these files from `/node_modules/mapmyindia-map-react-native-beta-dev/android/` and paste into `project:android` Folder
+- Cut these files from `/node_modules/mapmyindia-map-react-native-beta/android/` and paste into `project:android` Folder
 
 * `libandroid-telemetry_v2.2.10`
 * `MapboxGLAndroidSDK_v5.4.1`
@@ -43,8 +43,12 @@ Add project under `dependencies`
 
 ```
 dependencies {
-    compile (project(':mapbox-react-native-mapbox-gl')) {
-	    compile ('com.squareup.okhttp3:okhttp:3.6.0') {
+    compile (project(':mapbox-react-native-mapbox-gl')) 
+    // OR implementation (project(':mapbox-react-native-mapbox-gl'))
+    {
+	    compile ('com.squareup.okhttp3:okhttp:3.6.0')
+	    // OR implementation ('com.squareup.okhttp3:okhttp:3.6.0')
+		{
 		      force = true
 	    }
     }
@@ -76,7 +80,7 @@ Include project, so gradle knows where to find the project
 ```
 include ':app'
 include 'mapbox-react-native-mapbox-gl', ':MapboxGLAndroidSDK_v5.4.1', ':libandroid-telemetry_v2.2.10'
-project(':mapbox-react-native-mapbox-gl').projectDir = new File(rootProject.projectDir, '../node_modules/mapmyindia-map-react-native-beta-dev/android/rctmgl')
+project(':mapbox-react-native-mapbox-gl').projectDir = new File(rootProject.projectDir, '../node_modules/mapmyindia-map-react-native-beta/android/rctmgl')
 ```
 
 ### MainApplication.java
@@ -135,7 +139,7 @@ public class MainApplication extends Application implements ReactApplication {
 
 #### Example
 ```js
-  import Mapmyindia from 'mapmyindia-map-react-native-beta-dev';
+  import Mapmyindia from 'mapmyindia-map-react-native-beta';
 
   Mapmyindia.setMapSDKKey('MapSDKKey');
   Mapmyindia.setRestAPIKey("RestAPIKey");

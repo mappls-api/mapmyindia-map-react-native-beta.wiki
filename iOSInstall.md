@@ -16,20 +16,25 @@
 * Click 'Add other' to open the file browser and select Mapbox.framework.
 * Select the 'Copy items if needed' checkbox.
 
+![](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/blob/master/assets/emb.png)
+
 ### Add React Native Mapmyindia SDK Files
 * In the Xcode's `Project navigator`, right click on the `Libraries` folder ➜ `Add Files to <...>`. 
-* Add `node_modules/mapmyindia-map-react-native-beta-dev/ios/RCTMGL.xcodeproj`.
+* Add `node_modules/mapmyindia-map-react-native-beta/ios/RCTMGL.xcodeproj`.
 * Then in Xcode navigate to `Build Phases` click on it and you should see `Link Binary with Libraries`, we need to add `libRCTMGL.a`.type libRCTMGL in searchbar then add it.
 
 ### Add Framework Header Search Paths
 * In the `Build Settings` of your application target search for `FRAMEWORK_SEARCH_PATHS`. 
-* Add `$(PROJECT_DIR)/../node_modules/mapmyindia-map-react-native-beta-dev/ios` non-recursive to your `Framework Search Paths`.
+* Add `$(PROJECT_DIR)/../node_modules/mapmyindia-map-react-native-beta/ios` non-recursive to your `Framework Search Paths`.
 
 **Important** If their is a select input under `Debug` line, choose `Any iOS SDK`.
 
 ### Add Run Script
 
 * In the `Build Phases` tab, click the plus sign and then `New Run Script Phase`.
+
+![](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/blob/master/assets/run_script.png)
+
 * Open the newly added `Run Script` and paste:
 
 ```bash
@@ -38,7 +43,7 @@
 
 #### Example
 ```js
-  import Mapmyindia from 'mapmyindia-map-react-native-beta-dev';
+  import Mapmyindia from 'mapmyindia-map-react-native-beta';
 
   Mapmyindia.setMapSDKKey('MapSDKKey');
   Mapmyindia.setRestAPIKey("RestAPIKey");
