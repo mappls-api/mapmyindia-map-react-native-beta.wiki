@@ -9,7 +9,7 @@
 ### Add Native Mapmyindia SDK Framework
 
 * Select your project in the `Project navigator`. 
-* Click `General` tab then add `node_modules/mapmyindia-map-react-native-beta-dev/ios/Mapbox.framework` to `Embedded Binaries`. 
+* Click `General` tab then add `node_modules/mapmyindia-map-react-native-beta/ios/Mapbox.framework` to `Embedded Binaries`. 
 
 :collision: **Important, make sure you're adding it to general -> `Embedded Binaries` :collision:**
 
