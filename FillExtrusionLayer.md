@@ -1,17 +1,17 @@
-![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
-
 # Mapmyindia Maps SDK for React Native beta
 
 **Welcome to the mapmyindia-map-react-native-beta wiki!**
 
-## Mapmyindia.FillExtrusionLayer
 
+
+## <MapmyIndiaGL.FillExtrusionLayer />
 ### FillExtrusionLayer is a style layer that renders one or more 3D extruded polygons on the map.
 
-### Properties
+### props
 | Prop | Type | Default | Required | Description |
 | ---- | :--: | :-----: | :------: | :----------: |
 | id | `string` | `none` | `false` | A string that uniquely identifies the source in the style to which it is added. |
+| sourceID | `string` | `MapboxGL.StyleSource.DefaultSourceID` | `false` | The source from which to obtain the data to style. If the source has not yet been added to the current style, the behavior is undefined. |
 | sourceLayerID | `string` | `none` | `false` | Identifier of the layer within the source identified by the sourceID property from which the receiver obtains the data to style. |
 | aboveLayerID | `string` | `none` | `false` | Inserts a layer above aboveLayerID. |
 | belowLayerID | `string` | `none` | `false` | Inserts a layer below belowLayerID |
@@ -22,7 +22,7 @@
 | style | `union` | `none` | `false` | Customizable style attributes |
 
 
-### Styles
+### styles
 
 * <a href="#name">visibility</a><br/>
 * <a href="#name-1">fillExtrusionOpacity</a><br/>
@@ -38,171 +38,185 @@ ___
 #### Name
 `visibility`
 
-##### Description
+#### Description
 Whether this layer is displayed.
 
-##### Type
+#### Type
 `enum`
-
-##### Default Value
+#### Default Value
 `visible`
 
-##### Supported Values
-* visible - The layer is shown.
-* none - The layer is not shown.
+#### Supported Values
+**visible** - The layer is shown.<br />
+**none** - The layer is not shown.<br />
+
+
 
 ___
 
 #### Name
 `fillExtrusionOpacity`
 
-##### Description
+#### Description
 The opacity of the entire fill extrusion layer. This is rendered on a perLayer, not perFeature, basis, and dataDriven styling is not available.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `1`
 
 #### Minimum
 `0`
 
-##### Maximum
+
+#### Maximum
 `1`
 
-##### Supported Style Functions
-`camera`
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `fillExtrusionColor`
 
-##### Description
+#### Description
 The base color of the extruded fill. The extrusion's surfaces will be shaded differently based on this color in combination with the root `light` settings. If this color is specified as `rgba` with an alpha component, the alpha component will be ignored; use `fillExtrusionOpacity` to set layer opacity.
 
-##### Type
+#### Type
 `color`
-
-##### Default Value
+#### Default Value
 `#000000`
 
-##### Disabled By
+
+#### Disabled By
 `fillExtrusionPattern`
 
-##### Supported Style Functions
-`camera, source, composite`
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `fillExtrusionTranslate`
 
-##### Description
+#### Description
 The geometry's offset. Values are [x, y] where negatives indicate left and up (on the flat plane), respectively.
 
-##### Type
+#### Type
 `array<number>`
-
-##### Default Value
+#### Default Value
 `[0,0]`
 
-##### Units
+#### Units
 `pixels`
 
-##### Supported Style Functions
-`camera`
+
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `fillExtrusionTranslateAnchor`
 
-##### Description
+#### Description
 Controls the frame of reference for `fillExtrusionTranslate`.
 
-##### Type
+#### Type
 `enum`
-
-##### Default Value
+#### Default Value
 `map`
 
-##### Supported Values
-* map - The fill extrusion is translated relative to the map.
-* viewport - The fill extrusion is translated relative to the viewport.
+#### Supported Values
+**map** - The fill extrusion is translated relative to the map.<br />
+**viewport** - The fill extrusion is translated relative to the viewport.<br />
 
-##### Requires
+
+#### Requires
 `fillExtrusionTranslate`
 
-##### Supported Style Functions
-`camera`
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `fillExtrusionPattern`
 
-##### Description
-Name of image in sprite to use for drawing images on extruded fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512).
+#### Description
+Name of image in sprite to use for drawing images on extruded fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoomDependent expressions will be evaluated only at integer zoom levels.
 
-##### Type
+#### Type
 `string`
 
-##### Supported Style Functions
-`camera`
+
+#### Expression
+
+Parameters: `zoom, feature`
 
 ___
 
 #### Name
 `fillExtrusionHeight`
 
-##### Description
+#### Description
 The height with which to extrude this layer.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `0`
 
-##### Units
+#### Units
 `meters`
 
-##### Minimum
+#### Minimum
 `0`
 
-##### Supported Style Functions
-`camera, source, composite`
+
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `fillExtrusionBase`
 
-##### Description
+#### Description
 The height with which to extrude the base of this layer. Must be less than or equal to `fillExtrusionHeight`.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `0`
 
-##### Units
+#### Units
 `meters`
 
-##### Minimum
+#### Minimum
 `0`
 
-##### Requires
+
+#### Requires
 `fillExtrusionHeight`
 
-##### Supported Style Functions
-`camera, source, composite`
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 
-![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
+
+
+
+For any queries and support, please contact:
+
+![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
 
 ![](https://www.mapmyindia.com/api/img/icons/stack-overflow.png)
@@ -218,6 +232,4 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2018 Mapbox.
->  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
+> � Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
