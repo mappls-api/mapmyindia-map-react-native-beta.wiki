@@ -6,6 +6,7 @@
 	* [Light](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/Light)
 	* [PointAnnotation](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/PointAnnotation)
 	* [Callout](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/Callout)
+	* [UserLocation](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/UserLocation)
 * Sources
 	* [ImageSource](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/ImageSource)
 * Layers
