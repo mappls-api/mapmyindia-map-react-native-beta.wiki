@@ -1,17 +1,16 @@
-![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
-
 # Mapmyindia Maps SDK for React Native beta
 
 **Welcome to the mapmyindia-map-react-native-beta wiki!**
 
-## Mapmyindia.CircleLayer
 
+## <MapmyIndiaGL.CircleLayer />
 ### CircleLayer is a style layer that renders one or more filled circles on the map.
 
-### Properties
+### props
 | Prop | Type | Default | Required | Description |
 | ---- | :--: | :-----: | :------: | :----------: |
 | id | `string` | `none` | `false` | A string that uniquely identifies the source in the style to which it is added. |
+| sourceID | `string` | `MapboxGL.StyleSource.DefaultSourceID` | `false` | The source from which to obtain the data to style.<br/>If the source has not yet been added to the current style, the behavior is undefined. |
 | sourceLayerID | `string` | `none` | `false` | Identifier of the layer within the source identified by the sourceID property<br/>from which the receiver obtains the data to style. |
 | aboveLayerID | `string` | `none` | `false` | Inserts a layer above aboveLayerID. |
 | belowLayerID | `string` | `none` | `false` | Inserts a layer below belowLayerID |
@@ -42,249 +41,266 @@ ___
 #### Name
 `visibility`
 
-##### Description
+#### Description
 Whether this layer is displayed.
 
-##### Type
+#### Type
 `enum`
-
-##### Default Value
+#### Default Value
 `visible`
 
-##### Supported Values
-* visible - The layer is shown.
-* none - The layer is not shown.
+#### Supported Values
+**visible** - The layer is shown.<br />
+**none** - The layer is not shown.<br />
+
+
+
 ___
 
 #### Name
 `circleRadius`
 
-##### Description
+#### Description
 Circle radius.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `5`
 
-##### Units
+#### Units
 `pixels`
 
-##### Minimum
+#### Minimum
 `0`
 
-##### Supported Style Functions
-`camera, source, composite`
+
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `circleColor`
 
-##### Description
+#### Description
 The fill color of the circle.
 
-##### Type
+#### Type
 `color`
-
-##### Default Value
+#### Default Value
 `#000000`
 
-##### Supported Style Functions
-`camera, source, composite`
+
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `circleBlur`
 
-##### Description
+#### Description
 Amount to blur the circle. 1 blurs the circle such that only the centerpoint is full opacity.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `0`
 
-##### Supported Style Functions
-`camera, source, composite`
+
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `circleOpacity`
 
-##### Description
+#### Description
 The opacity at which the circle will be drawn.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `1`
 
-##### Minimum
+#### Minimum
 `0`
 
-##### Maximum
+
+#### Maximum
 `1`
 
-##### Supported Style Functions
-`camera, source, composite`
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `circleTranslate`
 
-##### Description
+#### Description
 The geometry's offset. Values are [x, y] where negatives indicate left and up, respectively.
 
-##### Type
+#### Type
 `array<number>`
-
-##### Default Value
+#### Default Value
 `[0,0]`
 
-##### Units
+#### Units
 `pixels`
 
-##### Supported Style Functions
-`camera`
+
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `circleTranslateAnchor`
 
-##### Description
+#### Description
 Controls the frame of reference for `circleTranslate`.
 
-##### Type
+#### Type
 `enum`
-
-##### Default Value
+#### Default Value
 `map`
 
-##### Supported Values
-* map - The circle is translated relative to the map.
-* viewport - The circle is translated relative to the viewport.
+#### Supported Values
+**map** - The circle is translated relative to the map.<br />
+**viewport** - The circle is translated relative to the viewport.<br />
 
-##### Requires
+
+#### Requires
 `circleTranslate`
 
-##### Supported Style Functions
-`camera`
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `circlePitchScale`
 
-##### Description
+#### Description
 Controls the scaling behavior of the circle when the map is pitched.
 
-##### Type
+#### Type
 `enum`
-
-##### Default Value
+#### Default Value
 `map`
 
-##### Supported Values
-* map - Circles are scaled according to their apparent distance to the camera.
-* viewport - Circles are not scaled.
+#### Supported Values
+**map** - Circles are scaled according to their apparent distance to the camera.<br />
+**viewport** - Circles are not scaled.<br />
 
-##### Supported Style Functions
-`camera`
+
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `circlePitchAlignment`
 
-##### Description
+#### Description
 Orientation of circle when map is pitched.
 
-##### Type
+#### Type
 `enum`
-
-##### Default Value
+#### Default Value
 `viewport`
 
-##### Supported Values
-* map - The circle is aligned to the plane of the map.
-* viewport - The circle is aligned to the plane of the viewport.
+#### Supported Values
+**map** - The circle is aligned to the plane of the map.<br />
+**viewport** - The circle is aligned to the plane of the viewport.<br />
 
-##### Supported Style Functions
-`camera`
+
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `circleStrokeWidth`
 
-##### Description
+#### Description
 The width of the circle's stroke. Strokes are placed outside of the `circleRadius`.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `0`
 
-##### Units
+#### Units
 `pixels`
 
-##### Minimum
+#### Minimum
 `0`
 
-##### Supported Style Functions
-`camera, source, composite`
+
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `circleStrokeColor`
 
-##### Description
+#### Description
 The stroke color of the circle.
 
-##### Type
+#### Type
 `color`
-
-##### Default Value
+#### Default Value
 `#000000`
 
-##### Supported Style Functions
-`camera, source, composite`
+
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `circleStrokeOpacity`
 
-##### Description
+#### Description
 The opacity of the circle's stroke.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `1`
 
-##### Minimum
+#### Minimum
 `0`
 
-##### Maximum
+
+#### Maximum
 `1`
 
-##### Supported Style Functions
-`camera, source, composite`
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 
-![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
+
+
+For any queries and support, please contact:
+
+![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
 
 ![](https://www.mapmyindia.com/api/img/icons/stack-overflow.png)
@@ -300,6 +316,4 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2018 Mapbox.
->  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
+> � Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
