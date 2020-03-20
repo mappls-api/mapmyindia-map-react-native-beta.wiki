@@ -1,98 +1,91 @@
-![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
-
-# Mapmyindia Maps SDK for React Native beta
-
-**Welcome to the mapmyindia-map-react-native-beta wiki!**
-
 # Android Installation
 
-## Files Setup
+## If you are using autolinking feature introduced in React-Native `0.60.0` you can skip `react-native link mapmyindia-map-react-native-beta` command and just follow first paragraph
 
-### project:android
+`react-native link` should get you almost there,  
+however we need to add some additional lines to `build.gradle`.
 
-- We need to add some files into `project:android` folder
-- Cut these files from `/node_modules/mapmyindia-map-react-native-beta/android/` and paste into `project:android` Folder
+    
+## 1. `android/build.gradle`
+We need to add an additional repository in order to get our dependencies.
 
-* `libandroid-telemetry_v2.2.10`
-* `MapboxGLAndroidSDK_v5.4.1`
-
-## Gradle Setup
-
-### project:build.gradle
-
-We need to add some `repositories` in order to get our dependencies.
-
-* `jcenter()`
 * `https://jitpack.io`
-* `http://maven.google.com`
 
-```
+```diff
 allprojects {
     repositories {
+        mavenLocal()
+        google()
         jcenter()
-        maven { url "$rootDir/../node_modules/react-native/android" }
-        maven { url "https://jitpack.io" }
-        maven { url "https://maven.google.com" }
++       maven { url "https://jitpack.io" }
+        maven {
+            // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
+            url "$rootDir/../node_modules/react-native/android"
+        }
     }
 }
 ```
 
-### app:build.gradle
+Make sure that your `buildscript > ext` settings are correct.
+We want to be on `28` or higher:
+
+```
+buildscript {
+    ext {
+        buildToolsVersion = "28.0.3"
+        compileSdkVersion = 28
+        targetSdkVersion = 28
+    }
+}
+```
+
+Everything below should've been covered by `react-native link`,   
+however it never hurts to make sure it actually did what it was supposed to
+
+---
+
+
+## 2. `android/app/build.gradle`
 
 Add project under `dependencies`
 
-```
+```diff
 dependencies {
-    compile (project(':mapbox-react-native-mapbox-gl')) 
-    // OR implementation (project(':mapbox-react-native-mapbox-gl'))
-    {
-	    compile ('com.squareup.okhttp3:okhttp:3.6.0')
-	    // OR implementation ('com.squareup.okhttp3:okhttp:3.6.0')
-		{
-		      force = true
-	    }
-    }
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+    implementation "com.android.support:appcompat-v7:${rootProject.ext.supportLibVersion}"
+    implementation "com.facebook.react:react-native:+"  // From node_modules
++   implementation project(':@react-native-mapmyindia-gl_maps')
 }
 ```
-Replace project under `buildTypes`
-```
-  buildTypes {
-    release {
-        minifyEnabled enableProguardInReleaseBuilds
-        multiDexEnabled true
-        proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-      }
-      debug{
-        multiDexEnabled true
-      }
-    }
-  ```
 
-Update Android SDK version if you did `react-native init`, we want to be on `26` or higher.
-* `compileSdkVersion 26`
-* `buildToolsVersion "26.0.1"`
-* `targetSdkVersion 26`
+You can set the Support Library version or the okhttp version if you use other modules that depend on them:
+* `supportLibVersion "28.0.0"`
+* `okhttpVersion "3.12.1"`
 
-### settings.gradle
+
+## 3. `android/settings.gradle`
 
 Include project, so gradle knows where to find the project
 
-```
-include ':app'
-include 'mapbox-react-native-mapbox-gl', ':MapboxGLAndroidSDK_v5.4.1', ':libandroid-telemetry_v2.2.10'
-project(':mapbox-react-native-mapbox-gl').projectDir = new File(rootProject.projectDir, '../node_modules/mapmyindia-map-react-native-beta/android/rctmgl')
+```diff
+rootProject.name = <YOUR_PROJECT_NAME>
+
++include ':@react-native-mapmyindia-gl_maps'
++project(':@react-native-mapmyindia-gl_maps').projectDir = new File(rootProject.projectDir, '../node_modules/mapmyindia-map-react-native-beta/android/rctmgl')
+
+include ':app'¬
 ```
 
-### MainApplication.java
+## 4. `android/app/src/main/java/com/PROJECT_NAME/MainApplication.java`
 
 We need to register our package
 
-Add `import com.mapbox.rctmgl.RCTMGLPackage;` as an import statement and
-`new RCTMGLPackage()` in `getPackages()`
+Add `import com.mapbox.rctmgl.RCTMGLPackage;`  
+as an import statement and  
+`new RCTMGLPackage()` within the `getPackages()` method
 
-Here is an example
-```
-package com.rngltest;
+```diff
+package <YOUR_PROJECT_NAME>;
 
 import android.app.Application;
 
@@ -101,8 +94,7 @@ import com.facebook.react.ReactNativeHost;
 import com.facebook.react.ReactPackage;
 import com.facebook.react.shell.MainReactPackage;
 import com.facebook.soloader.SoLoader;
-import com.mapbox.rctmgl.RCTMGLPackage;
-
++import com.mapbox.rctmgl.RCTMGLPackage;
 
 import java.util.Arrays;
 import java.util.List;
@@ -119,8 +111,13 @@ public class MainApplication extends Application implements ReactApplication {
     protected List<ReactPackage> getPackages() {
       return Arrays.<ReactPackage>asList(
           new MainReactPackage(),
-          new RCTMGLPackage()
++         new RCTMGLPackage()
       );
+    }
+
+    @Override
+    protected String getJSMainModuleName() {
+      return "index";
     }
   };
 
@@ -135,33 +132,34 @@ public class MainApplication extends Application implements ReactApplication {
     SoLoader.init(this, /* native exopackage */ false);
   }
 }
+
+```
+### Example
+
+```javaScript
+ import MapmyindiaGL from 'mapmyindia-map-react-native-beta';
+
+  MapmyindiaGL.setMapSDKKey('MapSDKKey');
+  MapmyindiaGL.setRestAPIKey("RestAPIKey");
+  MapmyindiaGL.setAtlasClientId("ClintId");
+  MapmyindiaGL.setAtlasClientSecret("ClientSecret");
+  MapmyindiaGL.setAtlasGrantType("GrantType");
+```
+```javaScript
+<MapmyIndiaGL.MapView  style={{flex:1}}  >
+<MapmyIndiaGL.Camera
+    ref={c  => (this.camera = c)}
+    zoomLevel={12}
+    minZoomLevel={4}
+    maxZoomLevel={22}
+    centerCoordinate={[77.231409,28.6162]}
+/>
+</MapmyIndiaGL.MapView>
 ```
 
-#### Example
-```js
-  import Mapmyindia from 'mapmyindia-map-react-native-beta';
+For any queries and support, please contact:
 
-  Mapmyindia.setMapSDKKey('MapSDKKey');
-  Mapmyindia.setRestAPIKey("RestAPIKey");
-  Mapmyindia.setAtlasClientId("ClintId");
-  Mapmyindia.setAtlasClientSecret("ClientSecret");
-  Mapmyindia.setAtlasGrantType("GrantType");
-  Mapmyindia.init();
-```
-
-```js
-  <Mapmyindia.MapView
-          style={{flex: 1}}
-          ref={(map) => {this.mapRef = map}}
-          zoomLevel={14}
-          minZoomLevel={4}
-          maxZoomLevel={22}
-          centerCoordinate={[77.231409,28.6162]}
-    >
-    </Mapmyindia.MapView>
-```
-
-![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
+![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
 
 ![](https://www.mapmyindia.com/api/img/icons/stack-overflow.png)
@@ -179,4 +177,3 @@ Read about the latest updates & customer stories
 
 > © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
 > mapbox-gl-native copyright (c) 2014-2018 Mapbox.
->  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
