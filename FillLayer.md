@@ -1,17 +1,17 @@
-﻿![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
-
 # Mapmyindia Maps SDK for React Native beta
 
 **Welcome to the mapmyindia-map-react-native-beta wiki!**
 
-## Mapmyindia.FillLayer
 
+
+## <MapmyIndiaGL.FillLayer />
 ### FillLayer is a style layer that renders one or more filled (and optionally stroked) polygons on the map.
 
-### Properties
+### props
 | Prop | Type | Default | Required | Description |
 | ---- | :--: | :-----: | :------: | :----------: |
 | id | `string` | `none` | `false` | A string that uniquely identifies the source in the style to which it is added. |
+| sourceID | `string` | `MapboxGL.StyleSource.DefaultSourceID` | `false` | The source from which to obtain the data to style. If the source has not yet been added to the current style, the behavior is undefined. |
 | sourceLayerID | `string` | `none` | `false` | Identifier of the layer within the source identified by the sourceID property from which the receiver obtains the data to style. |
 | aboveLayerID | `string` | `none` | `false` | Inserts a layer above aboveLayerID. |
 | belowLayerID | `string` | `none` | `false` | Inserts a layer below belowLayerID |
@@ -22,7 +22,7 @@
 | style | `union` | `none` | `false` | Customizable style attributes |
 
 
-### Styles
+### styles
 
 * <a href="#name">visibility</a><br/>
 * <a href="#name-1">fillAntialias</a><br/>
@@ -38,155 +38,171 @@ ___
 #### Name
 `visibility`
 
-##### Description
+#### Description
 Whether this layer is displayed.
 
-##### Type
+#### Type
 `enum`
-
-##### Default Value
+#### Default Value
 `visible`
 
-##### Supported Values
-* visible - The layer is shown.
-* none - The layer is not shown.
+#### Supported Values
+**visible** - The layer is shown.<br />
+**none** - The layer is not shown.<br />
+
+
+
 ___
 
 #### Name
 `fillAntialias`
 
-##### Description
+#### Description
 Whether or not the fill should be antialiased.
 
-##### Type
+#### Type
 `boolean`
-
-##### Default Value
+#### Default Value
 `true`
 
-##### Supported Style Functions
-`camera`
+
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `fillOpacity`
 
-##### Description
+#### Description
 The opacity of the entire fill layer. In contrast to the `fillColor`, this value will also affect the 1px stroke around the fill, if the stroke is used.
 
-##### Type
+#### Type
 `number`
-
-##### Default Value
+#### Default Value
 `1`
 
-##### Minimum
+#### Minimum
 `0`
 
-##### Maximum
+
+#### Maximum
 `1`
 
-##### Supported Style Functions
-`camera, source, composite`
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `fillColor`
 
-##### Description
+#### Description
 The color of the filled part of this layer. This color can be specified as `rgba` with an alpha component and the color's opacity will not affect the opacity of the 1px stroke, if it is used.
 
-##### Type
+#### Type
 `color`
-
-##### Default Value
+#### Default Value
 `#000000`
 
-##### Disabled By
+
+#### Disabled By
 `fillPattern`
 
-##### Supported Style Functions
-`camera, source, composite`
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `fillOutlineColor`
 
-##### Description
+#### Description
 The outline color of the fill. Matches the value of `fillColor` if unspecified.
 
-##### Type
+#### Type
 `color`
 
-##### Disabled By
+
+#### Disabled By
 `fillPattern`
 
-##### Supported Style Functions
-`camera, source, composite`
+#### Expression
+
+Parameters: `zoom, feature, feature-state`
 
 ___
 
 #### Name
 `fillTranslate`
 
-##### Description
+#### Description
 The geometry's offset. Values are [x, y] where negatives indicate left and up, respectively.
 
-##### Type
+#### Type
 `array<number>`
-
-##### Default Value
+#### Default Value
 `[0,0]`
 
-##### Units
+#### Units
 `pixels`
 
-##### Supported Style Functions
-`camera`
+
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `fillTranslateAnchor`
 
-##### Description
+#### Description
 Controls the frame of reference for `fillTranslate`.
 
-##### Type
+#### Type
 `enum`
-
-##### Default Value
+#### Default Value
 `map`
 
-##### Supported Values
-* map - The fill is translated relative to the map.
-* viewport - The fill is translated relative to the viewport.
+#### Supported Values
+**map** - The fill is translated relative to the map.<br />
+**viewport** - The fill is translated relative to the viewport.<br />
 
-##### Requires
+
+#### Requires
 `fillTranslate`
 
-##### Supported Style Functions
-`camera`
+#### Expression
+
+Parameters: `zoom`
 
 ___
 
 #### Name
 `fillPattern`
 
-##### Description
-Name of image in sprite to use for drawing image fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512).
+#### Description
+Name of image in sprite to use for drawing image fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoomDependent expressions will be evaluated only at integer zoom levels.
 
-##### Type
+#### Type
 `string`
 
-##### Supported Style Functions
-`camera`
+
+#### Expression
+
+Parameters: `zoom, feature`
 
 
-![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
+
+
+
+For any queries and support, please contact:
+
+![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
 
 ![](https://www.mapmyindia.com/api/img/icons/stack-overflow.png)
@@ -202,6 +218,4 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2018 Mapbox.
->  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
+> � Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
