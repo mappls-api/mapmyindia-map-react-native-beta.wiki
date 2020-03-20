@@ -15,3 +15,4 @@
 	* [FillLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/FillLayer)
 	* [LineLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/LineLayer)
 	* [SymbolLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/SymbolLayer)
+	* [HeatmapLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/HeatmapLayer)
