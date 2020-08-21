@@ -1,6 +1,28 @@
 # Android Installation
 
-## If you are using autolinking feature introduced in React-Native `0.60.0` you can skip `react-native link mapmyindia-map-react-native-beta` command and just follow first paragraph
+## React-Native >=  `0.60.0`
+
+If you are using autolinking feature introduced in React-Native  `0.60.0`   have to add only following lines in `android/build.gradle` file:-
+
+* We need to add an additional repository in order to get our dependencies.
+```diff
+allprojects {
+    repositories {
+        mavenLocal()
+        google()
+        jcenter()
+        maven { url "https://jitpack.io" }
++       maven { url 'https://maven.mapmyindia.com/repository/mapmyindia/'}
+        maven {
+            // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
+            url "$rootDir/../node_modules/react-native/android"
+        }
+    }
+}
+```
+
+
+## React-Native <  `0.60.0`
 
 `react-native link` should get you almost there,  
 however we need to add some additional lines to `build.gradle`.
@@ -10,7 +32,7 @@ however we need to add some additional lines to `build.gradle`.
 We need to add an additional repository in order to get our dependencies.
 
 * `https://jitpack.io`
-
+* `https://maven.mapmyindia.com/repository/mapmyindia/ `
 ```diff
 allprojects {
     repositories {
@@ -18,6 +40,7 @@ allprojects {
         google()
         jcenter()
 +       maven { url "https://jitpack.io" }
++       maven { url 'https://maven.mapmyindia.com/repository/mapmyindia/'}
         maven {
             // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
             url "$rootDir/../node_modules/react-native/android"
@@ -137,13 +160,13 @@ public class MainApplication extends Application implements ReactApplication {
 ### Example
 
 ```javaScript
- import MapmyindiaGL from 'mapmyindia-map-react-native-beta';
+ import MapmyIndiaGL from 'mapmyindia-map-react-native-beta';
 
-  MapmyindiaGL.setMapSDKKey('MapSDKKey');
-  MapmyindiaGL.setRestAPIKey("RestAPIKey");
-  MapmyindiaGL.setAtlasClientId("ClintId");
-  MapmyindiaGL.setAtlasClientSecret("ClientSecret");
-  MapmyindiaGL.setAtlasGrantType("GrantType");
+  MapmyIndiaGL.setMapSDKKey('MapSDKKey');
+  MapmyIndiaGL.setRestAPIKey("RestAPIKey");
+  MapmyIndiaGL.setAtlasClientId("ClintId");
+  MapmyIndiaGL.setAtlasClientSecret("ClientSecret");
+  MapmyIndiaGL.setAtlasGrantType("GrantType");
 ```
 ```javaScript
 <MapmyIndiaGL.MapView  style={{flex:1}}  >
