@@ -4,7 +4,7 @@
 
 **Welcome to the mapmyindia-map-react-native-beta wiki!**
 
-## Mapmyindia.Callout
+## MapmyIndiaGL.Callout
 
 ### Callout that displays information about a selected annotation near the annotation.
 
@@ -36,5 +36,3 @@ Read about the latest updates & customer stories
 
 
 > © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2018 Mapbox.
->  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
