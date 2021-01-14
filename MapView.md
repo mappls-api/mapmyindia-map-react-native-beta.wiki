@@ -192,6 +192,32 @@ Sets the visibility of all the layers referencing the specified `sourceLayerId` 
 await this._map.setSourceVisibility(false, 'composite', 'building')
 ```
 
+### Using night and day themes MapmyIndia Maps SDK
+
+#### Setting Night theme
+
+```js
+<MapmyIndiaGL.MapView style={{flex: 1}} styleURL={MapmyIndiaGL.StyleURL.Dark} onPress={(event)=>this.onPress(event)}>
+          <MapmyIndiaGL.Camera
+            zoomLevel={12}
+            ref={c => (this.camera = c)}
+            centerCoordinate={DEFAULT_CENTER_COORDINATE}
+          />
+        </MapmyIndiaGL.MapView>
+```
+
+
+#### Setting Day theme
+
+```js
+<MapmyIndiaGL.MapView style={{flex: 1}} styleURL={MapmyIndiaGL.StyleURL.Street} onPress={(event)=>this.onPress(event)}>
+          <MapmyIndiaGL.Camera
+            zoomLevel={12}
+            ref={c => (this.camera = c)}
+            centerCoordinate={DEFAULT_CENTER_COORDINATE}
+          />
+        </MapmyIndiaGL.MapView>
+```
 
 
 For any queries and support, please contact:
