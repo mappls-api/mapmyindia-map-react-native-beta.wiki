@@ -14,6 +14,7 @@
 | snippet | `string` | `none` | `false` | The string containing the annotation’s snippet(subtitle). Not displayed in the default callout. |
 | selected | `bool` | `none` | `false` | Manually selects/deselects annotation<br/>@type {[type]} |
 | draggable | `bool` | `false` | `false` | Enable or disable dragging. Defaults to false. |
+| eLoc| `string` | `none` | `false` | The center point (specified as a eloc string) of the annotation. |
 | coordinate | `array` | `none` | `true` | The center point (specified as a map coordinate) of the annotation. |
 | anchor | `shape` | `{x: 0.5, y: 0.5}` | `false` | Specifies the anchor being set on a particular point of the annotation.<br/>The anchor point is specified in the continuous space [0.0, 1.0] x [0.0, 1.0],<br/>where (0, 0) is the top-left corner of the image, and (1, 1) is the bottom-right corner.<br/>Note this is only for custom annotations not the default pin view.<br/>Defaults to the center of the view. |
 | &nbsp;&nbsp;x | `number` | `none` | `true` | FIX ME NO DESCRIPTION |
@@ -44,4 +45,4 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2020. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
+> © Copyright 2021. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
