@@ -157,28 +157,8 @@ public class MainApplication extends Application implements ReactApplication {
 }
 
 ```
-### Example
 
-```javaScript
- import MapmyIndiaGL from 'mapmyindia-map-react-native-beta';
 
-  MapmyIndiaGL.setMapSDKKey('MapSDKKey');
-  MapmyIndiaGL.setRestAPIKey("RestAPIKey");
-  MapmyIndiaGL.setAtlasClientId("ClintId");
-  MapmyIndiaGL.setAtlasClientSecret("ClientSecret");
-  MapmyIndiaGL.setAtlasGrantType("GrantType");
-```
-```javaScript
-<MapmyIndiaGL.MapView  style={{flex:1}}  >
-<MapmyIndiaGL.Camera
-    ref={c  => (this.camera = c)}
-    zoomLevel={12}
-    minZoomLevel={4}
-    maxZoomLevel={22}
-    centerCoordinate={[77.231409,28.6162]}
-/>
-</MapmyIndiaGL.MapView>
-```
 
 For any queries and support, please contact:
 
@@ -198,4 +178,4 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
+> © Copyright 2021. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
