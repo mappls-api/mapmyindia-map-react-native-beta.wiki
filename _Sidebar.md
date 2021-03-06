@@ -20,4 +20,4 @@
 	* [LineLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/LineLayer)
 	* [SymbolLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/SymbolLayer)
 * Widgets
-        * [MapmyIndia Direction Widget](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Direction-Widget-React-Native)
+	* [MapmyIndia Direction Widget](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Direction-Widget-React-Native)
