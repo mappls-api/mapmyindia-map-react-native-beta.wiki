@@ -19,5 +19,7 @@
 	* [FillLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/FillLayer)
 	* [LineLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/LineLayer)
 	* [SymbolLayer](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/SymbolLayer)
-* Widgets
+* widgets
 	* [MapmyIndia Direction Widget](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Direction-Widget-React-Native)
+    * [MapmyIndia Geofence Widget](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Geofence-Widget)
+    * [MapmyIndia Search Widgets](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native)
