@@ -146,7 +146,7 @@ MapmyIndia.setClientSecret(atlasClientSecret);//your atlasClientSecret key
 
 
 ####  PlaceOptions
-1. `location(string)`: set location around which your search will appear. Ex. `"77.56,28.34"`
+1. `location(Array)`: set location around which your search will appear. Ex. `[77.56,28.34]`
 2. `filter(String)`: this parameter helps you restrict the result either by mentioning a bounded area or to certain eloc (6 digit code to any poi, locality, city, etc.), below mentioned are the both types:
 
 	  -   `filter`  = bounds: lat1, lng1; lat2, lng2 (latitude, longitude) {e.g. filter("bounds: 28.598882, 77.212407;    28.467375, 77.353513")
