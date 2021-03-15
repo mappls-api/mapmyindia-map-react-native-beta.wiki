@@ -24,5 +24,5 @@
     * [MapmyIndia Geofence Widget](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Geofence-Widget)
     * [MapmyIndia Search Widgets](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native)
       * [Getting Started](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#getting-started)
-      * [Place Search](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#step-4--use-mapmyindiauiwidgetssearchwidget)
       * [Place Picker](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#step-3--use-mapmyindiauiwidgetsplacepicker)
+      * [Place Search](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#step-4--use-mapmyindiauiwidgetssearchwidget)
