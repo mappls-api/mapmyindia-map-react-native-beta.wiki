@@ -16,8 +16,8 @@
 ### props
   | Prop | Type | Default | Required | Description |
 | ---- | :--: | :-----: | :------: | :----------: |
-| animationDuration | `number` | `2000` | `false` | FIX ME NO DESCRIPTION |
-| animationMode | `enum` | `'easeTo'` | `false` | FIX ME NO DESCRIPTION |
+| animationDuration | `number` | `2000` | `false` | The duration a camera update takes (in ms)|
+| animationMode | `enum` | `'easeTo'` | `false` | The animationstyle when the camara updates. One of; `flyTo`, `easeTo`, `moveTo` |
 | defaultSettings | `shape` | `none` | `false` | FIX ME NO DESCRIPTION |
 | &nbsp;&nbsp;heading | `number` | `none` | `false` | Heading on map |
 | &nbsp;&nbsp;pitch | `number` | `none` | `false` | Pitch on map |
@@ -31,15 +31,6 @@
 | &nbsp;&nbsp;zoomLevel | `number` | `none` | `false` | Zoom level of the map |
 | centerCoordinate | `array` | `none` | `false` | Center coordinate on map [lng, lat] |
 | centerELoc| `string` | `none` | `false` | Center eloc on map  |
-| heading | `number` | `none` | `false` | Heading on map |
-| pitch | `number` | `none` | `false` | Pitch on map |
-| bounds | `shape` | `none` | `false` | FIX ME NO DESCRIPTION |
-| &nbsp;&nbsp;ne | `array` | `none` | `true` | northEastCoordinates - North east coordinate of bound |
-| &nbsp;&nbsp;sw | `array` | `none` | `true` | southWestCoordinates - North east coordinate of bound |
-| &nbsp;&nbsp;paddingLeft | `number` | `none` | `false` | Left camera padding for bounds |
-| &nbsp;&nbsp;paddingRight | `number` | `none` | `false` | Right camera padding for bounds |
-| &nbsp;&nbsp;paddingTop | `number` | `none` | `false` | Top camera padding for bounds |
-| &nbsp;&nbsp;paddingBottom | `number` | `none` | `false` | Bottom camera padding for bounds |
 | zoomLevel | `number` | `none` | `false` | Zoom level of the map |
 | minZoomLevel | `number` | `none` | `false` | FIX ME NO DESCRIPTION |
 | maxZoomLevel | `number` | `none` | `false` | FIX ME NO DESCRIPTION |
