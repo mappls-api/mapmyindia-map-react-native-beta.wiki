@@ -77,7 +77,7 @@ dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar"])
     implementation "com.android.support:appcompat-v7:${rootProject.ext.supportLibVersion}"
     implementation "com.facebook.react:react-native:+"  // From node_modules
-+   implementation project(':@react-native-mapmyindia-gl_maps')
++   implementation project(':mapmyindia-map-react-native-beta')
 }
 ```
 
@@ -93,8 +93,8 @@ Include project, so gradle knows where to find the project
 ```diff
 rootProject.name = <YOUR_PROJECT_NAME>
 
-+include ':@react-native-mapmyindia-gl_maps'
-+project(':@react-native-mapmyindia-gl_maps').projectDir = new File(rootProject.projectDir, '../node_modules/mapmyindia-map-react-native-beta/android/rctmgl')
++include ':mapmyindia-map-react-native-beta'
++project('::mapmyindia-map-react-native-beta').projectDir = new File(rootProject.projectDir, '../node_modules/mapmyindia-map-react-native-beta/android/rctmgl')
 
 include ':app'¬
 ```
