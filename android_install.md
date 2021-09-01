@@ -94,7 +94,7 @@ Include project, so gradle knows where to find the project
 rootProject.name = <YOUR_PROJECT_NAME>
 
 +include ':mapmyindia-map-react-native-beta'
-+project('::mapmyindia-map-react-native-beta').projectDir = new File(rootProject.projectDir, '../node_modules/mapmyindia-map-react-native-beta/android/rctmgl')
++project(':mapmyindia-map-react-native-beta').projectDir = new File(rootProject.projectDir, '../node_modules/mapmyindia-map-react-native-beta/android/rctmgl')
 
 include ':app'¬
 ```
