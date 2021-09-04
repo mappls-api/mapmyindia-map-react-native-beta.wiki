@@ -26,3 +26,4 @@
       * [Getting Started](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#getting-started)
       * [Place Picker](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#step-3--use-mapmyindiauiwidgetsplacepicker)
       * [Place Search](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#step-4--use-mapmyindiauiwidgetssearchwidget)
+* [Set MapmyIndia Style](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/Set-MapmyIndia-Style)
