@@ -1,12 +1,19 @@
 # iOS Installation
 
+## React-Native >=  `0.60.0`
+
+If you are using autolinking feature introduced in React-Native  `0.60.0`  you do not need any additional steps.
+Just run  `pod install`  and rebuild your project.
+
+## React-Native < `0.60.0`
+
 ## Using CocoaPods
 
 To install with CocoaPods, add the following to your  `Podfile`:
 
 ```
   # MapmyIndia
-  pod 'mapmyIndia-maps-gl', :path => '../node_modules/mapmyindia-map-react-native-beta'
+  pod 'mapmyindia-map-react-native', :path => '../node_modules/mapmyindia-map-react-native-beta'
 
   # Make also sure you have use_frameworks! enabled
   use_frameworks!
@@ -17,9 +24,6 @@ Then run  `pod install`  and rebuild your project.
 
 If you cannot use  `use_frameworks!`  for some reason, please see our workaround -  [https://github.com/react-native-mapbox-gl/maps/pull/714](https://github.com/react-native-mapbox-gl/maps/pull/714)
 
-## React-Native >  `0.60.0`
-
-If you are using autolinking feature introduced in React-Native  `0.60.0`  you do not need any additional steps.
 For any queries and support, please contact:
 
 ![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
