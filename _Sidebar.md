@@ -22,6 +22,7 @@
 * Widgets
 	* [MapmyIndia Direction Widget](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Direction-Widget-React-Native)
     * [MapmyIndia Geofence Widget](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Geofence-Widget)
+    * [MapmyIndia Nearby Widget](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Nearby-Widget)
     * [MapmyIndia Search Widgets](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native)
       * [Getting Started](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#getting-started)
       * [Place Picker](https://github.com/MapmyIndia/mapmyindia-map-react-native-beta/wiki/MapmyIndia-Search-Widgets-React-Native#step-3--use-mapmyindiauiwidgetsplacepicker)
