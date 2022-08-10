@@ -164,6 +164,8 @@ try{
     
 10.   `hint(String)`: To set the hint on the Search view of the widget.
 
+11. `hyperLocal(Boolean)`: This parameter lets the search give results that are hyper-localized to the reference location passed in the location parameter. This means that nearby results are given a higher ranking than results far from the reference location. Highly prominent results will still appear in the search results, however they will be lower in the list of results. This parameter will work ONLY in conjunction with the location parameter.
+
 ![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
 
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
